@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Module 3: SEBI (ICDR) Regulations, 2018 — Deep Master App</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-header: rgba(11, 17, 32, 0.96);
+      --bg-card: #111827;
+      --bg-card-elevated: #1e293b;
+      --bg-input: #172033;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 68px 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .module-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .stats-pill .star-count {
+      color: var(--amber);
+    }
+
+    /* Search & Filter Bar */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input,
+    .chapter-select {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .chapter-select {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .search-input:focus,
+    .chapter-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1000px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 2px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Study Cards */
+    .study-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .study-card.is-starred {
+      border-color: rgba(245, 158, 11, 0.48);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .reg-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .star-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn.starred {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .statutory-text {
+      margin: 10px 0 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .collapsible-body {
+      margin-top: 10px;
+    }
+
+    .collapsible-body.collapsed {
+      display: none;
+    }
+
+    .toggle-details-btn {
+      margin-top: 10px;
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-label {
+      margin: 12px 0 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li {
+      margin-bottom: 5px;
+    }
+
+    .detail-list li strong {
+      color: var(--text-primary);
+    }
+
+    .cs-trap-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--amber);
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+
+    .cs-trap-box strong {
+      color: var(--amber);
+    }
+
+    /* Flashcard / Slide Mode */
+    .slide-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .flashcard-recall-mask {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card-elevated);
+      text-align: center;
+    }
+
+    .reveal-btn {
+      background: var(--amber);
+      color: #111827;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slide-nav-btn {
+      flex: 1;
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-nav-btn.primary {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    .slide-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Compliance Matrix Tables */
+    .matrix-section-title {
+      margin: 18px 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .matrix-section-title:first-child {
+      margin-top: 2px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    /* Scenario Quiz */
+    .quiz-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .reset-btn {
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    .scenario-box {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .quiz-question {
+      margin: 10px 0 8px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 0.96rem; }
+      .study-card { padding: 13px; }
+      .card-title { font-size: 0.94rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div>
+          <div class="module-kicker">CS Professional Mastery • Capital Markets &amp; Securities Law</div>
+          <h1>Module 3: SEBI (ICDR) Regulations, 2018 — Deep Master App</h1>
+          <div class="subtitle">Full Uncut Chapters I–XII • IPO, Rights, FPO, Preferential, QIP, SME, IGP &amp; Bonus • CS Exam Scenarios</div>
+        </div>
+        <div class="stats-pill" id="statsPill">
+          <span class="star-count">★ 0 Starred</span>
+          <span>•</span>
+          <span>Quiz 0/12</span>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search Reg. 6, 14, 16, 32, 99, 164, 171, QIP, MPC, Lock-in, SME, Bonus..."
+          aria-label="Search ICDR regulations and concepts"
+        />
+        <select id="chapterSelect" class="chapter-select" aria-label="Filter by ICDR Chapter">
+          <option value="ALL">All Chapters &amp; Issue Types (Ch. I–XII)</option>
+          <option value="CH_I">Ch. I: Preliminary, Applicability &amp; Core Definitions (Reg. 1–3)</option>
+          <option value="CH_II_ELIG">Ch. II (Part A): Main Board IPO Eligibility, BRLMs &amp; Filing (Reg. 4–26)</option>
+          <option value="CH_II_MPC">Ch. II (Part B): Promoters' Contribution, Lock-in &amp; Pricing (Reg. 14–17, 27–31)</option>
+          <option value="CH_II_ALLOC">Ch. II (Part C): Net Offer Allocation, 90% Subscription &amp; Green Shoe (Reg. 32–60)</option>
+          <option value="CH_III_IV">Ch. III &amp; IV: Rights Issue, Fast Track Rights &amp; FPO (Reg. 61–157)</option>
+          <option value="CH_V">Ch. V: Preferential Issue — Pricing, Lock-in &amp; PCS Certificate (Reg. 158–170)</option>
+          <option value="CH_VI">Ch. VI: Qualified Institutions Placement — QIP (Reg. 171–180)</option>
+          <option value="CH_VII_X">Ch. VII–X: IDRs, SME IPO &amp; Innovators Growth Platform (Reg. 181–292)</option>
+          <option value="CH_XI_XII">Ch. XI &amp; XII: Bonus Issue, Relaxations &amp; CS Role (Reg. 293–302)</option>
+        </select>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Study Views">
+        <button type="button" class="tab-btn active" data-tab="CARDS">Deep Study Cards</button>
+        <button type="button" class="tab-btn" data-tab="STARRED">★ Starred Revision</button>
+        <button type="button" class="tab-btn" data-tab="SLIDES">Slide / Flashcard Mode</button>
+        <button type="button" class="tab-btn" data-tab="MATRIX">Compliance Matrix &amp; Timelines</button>
+        <button type="button" class="tab-btn" data-tab="QUIZ">CS Scenario MCQs (12)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sebi_icdr_master_v1";
+
+      const defaultState = {
+        starred: [],
+        collapsed: [],
+        quizAnswers: {},
+        quizScore: 0,
+        slideIndex: 0,
+        slideRevealed: false
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+            collapsed: Array.isArray(parsed.collapsed) ? parsed.collapsed : [],
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            quizScore: typeof parsed.quizScore === "number" ? parsed.quizScore : 0,
+            slideIndex: typeof parsed.slideIndex === "number" ? parsed.slideIndex : 0,
+            slideRevealed: Boolean(parsed.slideRevealed)
+          };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      let state = loadState();
+      let activeTab = "CARDS";
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors in restricted sandboxes
+        }
+        updateHeaderStats();
+      }
+
+      /* =========================================================================
+         COMPLETE HIGH-DENSITY CHAPTER-WISE SEBI (ICDR) REGULATIONS, 2018 DATA
+         ========================================================================= */
+      const cardsData = [
+        {
+          id: "icdr-ch1-reg1-3",
+          chapter: "CH_I",
+          regBadge: "Regulation 1, 2 & 3",
+          chapterTag: "Chapter I • Preliminary & Definitions",
+          title: "Applicability Scope & Statutory Definitions (Anchor, FEO, Wilful Defaulter, SR Shares)",
+          statutoryText:
+            "Notified on September 11, 2018 (effective from the 60th day of publication, replacing the 2009 Regulations), Regulation 3 makes SEBI (ICDR) Regulations, 2018 applicable to an IPO by an unlisted issuer, a Rights Issue by a listed issuer where aggregate value is ₹50 crore or more, an FPO, a Preferential Issue, a QIP, an IPO/Rights Issue of IDRs, an SME IPO, listing on the Innovators Growth Platform (IGP), and a Bonus Issue by a listed issuer.",
+          bullets: [
+            "<strong>Anchor Investor [Reg. 2(1)(c)]:</strong> A Qualified Institutional Buyer (QIB) who makes an application for a value of at least ₹10 crore in a public issue on the Main Board made through the book-building process (or at least ₹2 crore in case of an SME IPO).",
+            "<strong>Fugitive Economic Offender [Reg. 2(1)(p)]:</strong> An individual who is declared a fugitive economic offender under Section 12 of the Fugitive Economic Offenders Act, 2018.",
+            "<strong>Wilful Defaulter or Fraudulent Borrower [Reg. 2(1)(lll)]:</strong> Any person or issuer categorized as a wilful defaulter or a fraudulent borrower by any bank or financial institution or consortium thereof, in accordance with RBI guidelines.",
+            "<strong>Specified Securities [Reg. 2(1)(eee)]:</strong> Equity shares and convertible securities (securities convertible into or exchangeable with equity shares at a later date, with or without the option of the holder).",
+            "<strong>SR Equity Shares [Reg. 2(1)(eeea)]:</strong> Equity shares of an issuer having superior voting rights compared to all other equity shares issued by that issuer."
+          ],
+          csTrap:
+            "Rights Issue threshold trap: SEBI ICDR applies to a Rights Issue by a listed issuer ONLY where the aggregate value of specified securities offered (including premium) is ₹50 crore or more! Below ₹50 crore, the issuer only files the Letter of Offer with SEBI for information/dissemination rather than full ICDR vetting."
+        },
+        {
+          id: "icdr-ch2-reg4-6",
+          chapter: "CH_II_ELIG",
+          regBadge: "Regulation 4, 5 & 6",
+          chapterTag: "Chapter II • Main Board IPO Eligibility",
+          title: "General Ineligibility Bars (Reg. 5) & Dual Eligibility Routes: Reg. 6(1) vs. Reg. 6(2)",
+          statutoryText:
+            "Regulation 5 sets absolute disqualifications before an issuer can file a DRHP for an IPO, while Regulation 6 provides two mutually exclusive routes to qualify for a Main Board IPO: the Profitability Track Record Route [Reg. 6(1)] and the QIB Route [Reg. 6(2)].",
+          bullets: [
+            "<strong>Absolute Bars [Reg. 5(1)]:</strong> An issuer cannot make an IPO if the issuer, any of its promoters, promoter group, or directors or selling shareholders are debarred from accessing the capital market by SEBI; or if any promoter/director is a promoter/director of another debarred company; or if the issuer/promoter/director is a Wilful Defaulter or Fraudulent Borrower; or if any promoter/director is a Fugitive Economic Offender.",
+            "<strong>No Outstanding Convertibles [Reg. 5(2)]:</strong> An issuer cannot make an IPO if there are any outstanding convertible securities or any other right which would entitle any person with any option to receive equity shares (except ESOPs/SARs granted to employees and fully paid-up convertibles converted prior to filing RHP).",
+            "<strong>Reg. 6(1) Profitability Route (All 4 Cumulative Conditions):</strong> (a) Net Tangible Assets of at least ₹3 crore in each of the preceding 3 full years (of 12 months each), of which not more than 50% are held in monetary assets (unless committed to business/projects); (b) Minimum average consolidated pre-tax operating profit of ₹15 crore during the 3 most profitable years out of the immediately preceding 5 years; (c) Net Worth of at least ₹1 crore in each of the preceding 3 full years; and (d) If name changed within last 1 year, at least 50% of revenue for preceding 1 full year must be earned from the activity indicated by the new name.",
+            "<strong>Reg. 6(2) Alternative QIB Route:</strong> An issuer NOT satisfying Reg. 6(1) is eligible to make an IPO ONLY if the issue is made through the book-building process and the issuer undertakes to allot at least 75% of the net offer to Qualified Institutional Buyers (QIBs), failing which full subscription money must be refunded.",
+            "<strong>SR Equity Shares Eligibility [Reg. 6(3)]:</strong> Allowed only if the issuer is a tech-intensive company, SR shareholder is part of promoter group whose collective net worth does not exceed ₹1,000 crore, SR shares have voting rights between 2:1 and 10:1, and SR shares have been held for at least 3 months prior to filing RHP."
+          ],
+          csTrap:
+            "Exam favorite distinction: Under Reg. 6(1)(b), the ₹15 crore operating profit benchmark is an AVERAGE of the 3 most profitable years out of the preceding 5 years (not every single year), whereas Net Tangible Assets (₹3 cr) and Net Worth (₹1 cr) must be met in EACH of the preceding 3 full years!"
+        },
+        {
+          id: "icdr-ch2-reg23-41",
+          chapter: "CH_II_ELIG",
+          regBadge: "Regulation 23, 24, 25, 26 & 41",
+          chapterTag: "Chapter II • Intermediaries, Filing & Monitoring Agency",
+          title: "Appointment of BRLMs, DRHP 21-Day Public Comments, RoC Filing & Monitoring Agency",
+          statutoryText:
+            "Regulations 23 to 26 govern the appointment of Merchant Bankers (BRLMs) and the sequential filing of the Draft Red Herring Prospectus (DRHP), Red Herring Prospectus (RHP), and Final Prospectus. Regulation 41 mandates independent tracking of issue proceeds.",
+          bullets: [
+            "<strong>Lead Managers & Due Diligence [Reg. 23 & 24]:</strong> Issuer must appoint one or more SEBI-registered Merchant Bankers as Book Running Lead Managers (BRLMs). If an associate of the issuer is a BRLM, it must limit its role to marketing of the issue and declare itself as an associate.",
+            "<strong>DRHP Filing & 21-Day Public Window [Reg. 25 & 26]:</strong> DRHP is filed with SEBI and stock exchanges (and hosted on websites of SEBI, exchanges, issuer, and BRLMs) for at least 21 days for public comments. Within 2 days of closure of the 21-day period, BRLMs must file with SEBI a statement giving details of public comments received and consequential changes made.",
+            "<strong>Offer for Sale (OFS) Holding Condition [Reg. 8]:</strong> Equity shares offered in an OFS must have been held by the sellers for at least 1 year prior to the filing of DRHP (subject to statutory exemptions like conversion of CCDs/CCPS held for 1 year, government companies, or inheritance). Additional OFS limits apply for Reg. 6(2) issuers.",
+            "<strong>Monitoring Agency [Reg. 41]:</strong> Mandatory where the issue size (excluding Offer for Sale by selling shareholders) exceeds ₹100 crore. Must be a SEBI-registered Credit Rating Agency (CRA). Monitoring Agency submits quarterly reports to the issuer until 100% of issue proceeds are utilized, which must be placed before the Audit Committee and uploaded on websites/exchanges within 45 days from quarter end."
+          ],
+          csTrap:
+            "For Reg. 41 Monitoring Agency, calculate the ₹100 crore threshold ONLY on the Fresh Issue component—exclude the Offer for Sale (OFS) portion because OFS proceeds go to selling shareholders, not the company!"
+        },
+        {
+          id: "icdr-ch2-reg14-17",
+          chapter: "CH_II_MPC",
+          regBadge: "Regulation 14, 15, 16 & 17",
+          chapterTag: "Chapter II • Minimum Promoters' Contribution & Lock-in",
+          title: "20% Minimum Promoters' Contribution (MPC), Ineligible Securities & Lock-in Rules",
+          statutoryText:
+            "Regulations 14 and 15 ensure promoters retain meaningful 'skin in the game' post-IPO, while Regulations 16 and 17 impose statutory lock-in restrictions preventing immediate exit by promoters, pre-IPO non-promoters, and anchor investors.",
+          bullets: [
+            "<strong>Minimum Promoters' Contribution (MPC) [Reg. 14]:</strong> Promoters must hold at least 20% of the post-issue capital (exempted where the issuer has no identifiable promoter, e.g., professionally managed companies). Shortfall up to 10% of post-issue capital may be contributed by AIFs, Foreign Venture Capital Investors, Scheduled Commercial Banks, PFIs, or Insurance Companies without being identified as promoters.",
+            "<strong>Securities Ineligible for MPC [Reg. 15]:</strong> (a) Specified securities acquired during preceding 3 years for consideration other than cash and revaluation of assets/capitalization of intangible assets; (b) Bonus shares issued out of revaluation reserves or unrealized profits or against ineligible shares; (c) Shares acquired during preceding 1 year at a price lower than the IPO issue price (unless difference is paid to issuer or acquired under scheme/conversion); (d) Pledged specified securities.",
+            "<strong>Promoter Lock-in [Reg. 16]:</strong> Minimum Promoters' Contribution (20%) is locked in for 18 months from the date of allotment in the IPO (extended to 3 years if the majority of issue proceeds—excluding OFS—is proposed to be utilized for capital expenditure). Promoter shareholding in excess of 20% MPC is locked in for 6 months from allotment.",
+            "<strong>Pre-Issue Non-Promoter Lock-in [Reg. 17]:</strong> The entire pre-issue capital held by persons other than promoters is locked in for 6 months from the date of allotment (exemptions: shares allotted under ESOP/SAR schemes to employees, shares held by VCF/Category I & II AIF/FVCI for at least 6 months prior to RHP filing).",
+            "<strong>Anchor Investor Lock-in [Schedule XIII]:</strong> 50% of shares allotted to Anchor Investors are locked in for 30 days from the date of allotment, and the remaining 50% are locked in for 90 days from the date of allotment."
+          ],
+          csTrap:
+            "Never confuse the post-amendment lock-in durations: Standard Promoter MPC lock-in is now 18 months (3 years ONLY when majority fresh issue proceeds go toward Capex), excess promoter holding is 6 months, pre-issue non-promoter capital is 6 months, and Anchor Investor lock-in is split 50%-50% between 30 days and 90 days!"
+        },
+        {
+          id: "icdr-ch2-reg27-31",
+          chapter: "CH_II_MPC",
+          regBadge: "Regulation 27, 28, 29, 30 & 31",
+          chapterTag: "Chapter II • Face Value, Pricing & Price Band",
+          title: "Denomination of Shares, Differential Pricing & 120% Cap on Price Band",
+          statutoryText:
+            "Regulations 27 to 31 govern how an IPO is priced, when retail investors or employees may receive a discount, and the mandatory corridor between floor price and cap price in a book-built issue.",
+          bullets: [
+            "<strong>Face Value / Denomination [Reg. 27]:</strong> Issuer is free to determine the face value of equity shares (e.g., ₹1, ₹2, ₹5, or ₹10), provided it is not less than ₹1 per share (if issue price is < ₹500, face value must be ₹10; if ≥ ₹500, face value may be lower than ₹10 but ≥ ₹1).",
+            "<strong>Price Band Corridor [Reg. 29]:</strong> In a book-built issue, the cap of the price band shall be less than or equal to 120% of the floor price (i.e., maximum 20% spread), AND the cap price shall be at least 105% of the floor price (minimum 5% spread). Price band must be advertised at least 2 working days before bid/issue opening.",
+            "<strong>Differential Pricing [Reg. 30]:</strong> Issuer may offer specified securities at a different price to: (a) Retail Individual Investors (RIIs) or Retail Individual Shareholders or Employees entitled for reservation—discount cannot exceed 10% of the price at which securities are offered to other categories; (b) Anchor Investors—cannot be offered securities at a price LOWER than the price offered to other applicants (if final issue price > anchor price, anchor investor must pay the difference).",
+            "<strong>Fixed Price vs. Book Building [Reg. 28]:</strong> Issuer may determine price in consultation with BRLMs (Fixed Price) or through Book Building process (mandatory under Reg. 6(2) QIB route)."
+          ],
+          csTrap:
+            "Anchor Investor Pricing Trap: Retail investors and employees can get up to a 10% discount on the issue price, whereas an Anchor Investor can NEVER get a discount—if the cut-off price turns out higher than the Anchor allocation price, the Anchor Investor must pay the differential amount!"
+        },
+        {
+          id: "icdr-ch2-reg32-60",
+          chapter: "CH_II_ALLOC",
+          regBadge: "Regulation 32, 45, 49, 51 & 57",
+          chapterTag: "Chapter II • Allocation Buckets, 90% Subscription & Green Shoe",
+          title: "QIB/NII/RII Allocation Split, 90% Minimum Subscription, T+3 Listing & Green Shoe Option",
+          statutoryText:
+            "Regulation 32 dictates exact reservation buckets across investor classes in the Net Offer. Regulations 45 to 57 govern minimum subscription, basis of allotment, T+3 listing timelines, and post-listing price stabilization.",
+          bullets: [
+            "<strong>Net Offer Allocation — Reg. 6(1) Route [Reg. 32(1)]:</strong> Not more than 50% to QIBs (of which 5% is reserved for Mutual Funds); Not less than 15% to Non-Institutional Investors (NIIs — subdivided into 1/3rd for ₹2–10 lakh applications and 2/3rds for >₹10 lakh applications); Not less than 35% to Retail Individual Investors (RIIs — applications up to ₹2 lakh).",
+            "<strong>Net Offer Allocation — Reg. 6(2) Route [Reg. 32(2)]:</strong> Not less than 75% to QIBs; Not more than 15% to NIIs; Not more than 10% to RIIs.",
+            "<strong>Anchor Investor Portion [Reg. 32(3)]:</strong> Up to 60% of the QIB portion may be allocated to Anchor Investors on a discretionary basis (1/3rd of Anchor portion reserved for domestic Mutual Funds). Bidding opens 1 working day prior to issue opening.",
+            "<strong>Minimum Subscription [Reg. 45]:</strong> Minimum subscription to be received in the issue shall be at least 90% of the offer through the offer document (not applicable to Offer for Sale). In case of non-receipt of 90% subscription, all application monies must be unblocked/refunded within 4 days from closure of the issue.",
+            "<strong>Issue Period, ASBA/UPI & T+3 Listing [Reg. 46 & 51]:</strong> Public issue remains open for minimum 3 working days and maximum 10 working days. All investors (except Anchor) apply via ASBA (UPI mandatory for retail/NII up to ₹5 lakh via syndicate/SCSBs). Mandatory listing within T+3 working days from issue closure.",
+            "<strong>Green Shoe Option [Reg. 57]:</strong> Price stabilization mechanism post-listing for up to 30 days via a Stabilizing Agent (BRLM), allowing over-allotment of shares borrowed from promoters/pre-issue shareholders up to 15% of the issue size."
+          ],
+          csTrap:
+            "Check the inequality signs in Reg. 32 carefully: Under Reg. 6(1), QIB is MAXIMUM 50% and RII is MINIMUM 35%. Under Reg. 6(2), QIB is MINIMUM 75% and RII is MAXIMUM 10%!"
+        },
+        {
+          id: "icdr-ch3-4-rights-fpo",
+          chapter: "CH_III_IV",
+          regBadge: "Regulation 61–100 & 101–157",
+          chapterTag: "Chapters III & IV • Rights Issue, Fast Track & FPO",
+          title: "Rights Issue, RE Trading, Fast Track Conditions (Reg. 99) & Further Public Offer (FPO)",
+          statutoryText:
+            "Chapter III (Regs. 61–100) governs Rights Issues by listed issuers (where aggregate value is ₹50 crore or more), including the expedited Fast Track Rights Issue under Regulation 99. Chapter IV (Regs. 101–157) governs Further Public Offers (FPOs) and Fast Track FPOs under Regulation 155.",
+          bullets: [
+            "<strong>Record Date & Rights Entitlements (REs) [Reg. 68 & 77A]:</strong> Issuer announces Record Date in advance (at least 3 working days under ICDR / 7 working days under LODR). REs are credited in demat form prior to issue opening and are tradeable on stock exchanges during the renunciation window (closing at least 3 working days prior to issue closure).",
+            "<strong>Issue Period & Minimum Subscription [Reg. 86 & 87]:</strong> Rights Issue remains open for minimum 7 days and maximum 30 days. Minimum subscription of 90% of the issue is mandatory (not applicable if object of issue is financing other than capital expenditure for a project and promoters undertake to subscribe to unsubscribed portion).",
+            "<strong>Fast Track Rights Issue Conditions [Reg. 99]:</strong> Listed issuer can proceed without filing Draft Letter of Offer with SEBI for observations if: (a) Equity shares listed on nationwide exchange for at least 3 years; (b) Average market capitalization of public shareholding is at least ₹250 crore; (c) Annualized trading turnover is at least 2% of total listed shares (or 2% of public float if public holding < 15%); (d) At least 95% of investor complaints redressed; (e) Full LODR compliance for preceding 3 years; (f) No audit qualifications impacting net profit/net worth by ≥5%; (g) No show-cause notice/prosecution proceedings initiated by SEBI; and (h) Entire promoter shareholding in demat form.",
+            "<strong>Further Public Offer (FPO) & Fast Track FPO [Reg. 101–157]:</strong> FPO is a fresh public issue or OFS by an already listed company. Under Reg. 103, an FPO issuer is exempt from Reg. 6(1) profitability criteria if it satisfies name-change revenue rule (or files under QIB route). Fast Track FPO under Reg. 155 requires ₹1,000 crore average public shareholding market cap and 3 years listing."
+          ],
+          csTrap:
+            "Compare Fast Track Market Cap thresholds: Fast Track Rights Issue (Reg. 99) requires ₹250 crore average public shareholding market cap, whereas Fast Track FPO (Reg. 155) requires ₹1,000 crore average public shareholding market cap!"
+        },
+        {
+          id: "icdr-ch5-pref",
+          chapter: "CH_V",
+          regBadge: "Regulation 158 to 170",
+          chapterTag: "Chapter V • Preferential Issue",
+          title: "Preferential Issue: Conditions, Pricing Formula (Reg. 164), Lock-in & PCS Certificate",
+          statutoryText:
+            "Chapter V (Regs. 158–170) regulates preferential allotment of specified securities by a listed issuer to select persons/entities on a private placement basis, ensuring transparent floor pricing and preventing backdoor dilution.",
+          bullets: [
+            "<strong>Key Conditions [Reg. 159 & 160]:</strong> (a) All allotted equity shares must be in demat form; (b) Special Resolution (SR) passed by shareholders (valid for 15 days from date of SR or regulatory approval for completing allotment); (c) Entire pre-preferential shareholding of proposed allottees must be locked in from the Relevant Date up to 90 trading days from trading approval; (d) Proposed allottee must NOT have sold/transferred any equity shares of the issuer during the 90 trading days preceding the Relevant Date; (e) Permanent Account Number (PAN) of all allottees mandatory.",
+            "<strong>Practicing Company Secretary (PCS) Certificate [Reg. 163(2)]:</strong> Issuer must place a certificate from a Practicing Company Secretary before the general meeting of shareholders considering the proposed preferential issue, certifying that the issue is being made in accordance with ICDR requirements (and host it on the website).",
+            "<strong>Relevant Date [Reg. 161]:</strong> The date 30 days prior to the date on which the meeting of shareholders is held to consider the proposed preferential issue (for convertibles, issuer may opt for 30 days prior to SR or 30 days prior to date of conversion).",
+            "<strong>Pricing of Frequently Traded Shares [Reg. 164(1)]:</strong> Shares traded ≥240% of total traded turnover during preceding 240 trading days are 'frequently traded'. Floor price shall NOT be less than the HIGHER of: (i) 90 trading days' Volume Weighted Average Price (VWAP) preceding the Relevant Date; or (ii) 10 trading days' VWAP preceding the Relevant Date. (If allotment >5% of post-issue capital to one allottee/PAC, a Registered Valuer report is also mandatory).",
+            "<strong>Tenure of Convertibles & Upfront Payment [Reg. 162 & 169]:</strong> Tenure of convertible securities (like warrants) shall not exceed 18 months from date of allotment. At least 25% of consideration must be paid upfront on or before allotment of warrants, and balance 75% on or before exercise/conversion (if unexercised, 25% is forfeited).",
+            "<strong>Post-Allotment Lock-in [Reg. 167]:</strong> Shares allotted to Promoters/Promoter Group are locked in for 18 months up to 20% of total capital (and 6 months for allotment exceeding 20%). Shares allotted to Non-Promoters are locked in for 6 months from trading approval."
+          ],
+          csTrap:
+            "Two vital CS duties in Preferential Issues: (1) You MUST obtain and place a Practicing Company Secretary (PCS) compliance certificate before the GM under Reg. 163(2); (2) Check that no proposed allottee sold even 1 share of the company in the 90 trading days prior to the Relevant Date!"
+        },
+        {
+          id: "icdr-ch6-qip",
+          chapter: "CH_VI",
+          regBadge: "Regulation 171 to 180",
+          chapterTag: "Chapter VI • Qualified Institutions Placement (QIP)",
+          title: "QIP Conditions, Relevant Date, 5% Discount, Allottee Rules & 1-Year Lock-in",
+          statutoryText:
+            "Chapter VI (Regs. 171–180) enables a listed company to rapidly raise institutional capital by issuing eligible securities exclusively to Qualified Institutional Buyers (QIBs) without pre-issue SEBI vetting.",
+          bullets: [
+            "<strong>Conditions for QIP [Reg. 172]:</strong> (a) Special Resolution passed by shareholders (allotment must be completed within 365 days from date of passing SR); (b) Equity shares of the same class must have been listed on a stock exchange with nationwide trading terminals for at least 1 year prior to the date of issuance of notice to shareholders; (c) Minimum 10% of eligible securities must be allotted to Mutual Funds (if MFs don't subscribe, unsubscribed portion may be allotted to other QIBs); (d) No promoter or person related to promoter can be an allottee in a QIP (except QIBs like VCF/AIF/FVCI/Insurance/MF who are not promoters).",
+            "<strong>Relevant Date & Pricing [Reg. 171(b) & 176]:</strong> Relevant Date is the date of the meeting in which the Board of Directors (or Committee authorized by Board) decides to open the proposed QIP issue. Floor price is calculated based on the average of weekly high and low of closing prices during the 2 weeks preceding the Relevant Date. Issuer may offer a discount of NOT more than 5% on the floor price if approved by shareholders.",
+            "<strong>Minimum Number of Allottees & Single QIB Cap [Reg. 179]:</strong> Minimum 2 allottees where issue size is up to ₹250 crore, and minimum 5 allottees where issue size exceeds ₹250 crore. No single allottee shall be allotted more than 50% of the issue size (QIBs belonging to the same group or under same control are deemed to be a single allottee).",
+            "<strong>Lock-in & Non-Transferability [Reg. 178]:</strong> Eligible securities allotted under QIP shall NOT be sold by the allottee for a period of 1 year from the date of allotment, EXCEPT on a recognised stock exchange (i.e., secondary market on-exchange sale is permitted immediately, off-market sale is barred for 1 year)."
+          ],
+          csTrap:
+            "Contrast Preferential Issue vs. QIP carefully: Preferential Issue SR validity = 15 days, Relevant Date = 30 days before GM, Discount = None; QIP SR validity = 365 days, Relevant Date = Board/Committee meeting opening the issue, Discount = up to 5%!"
+        },
+        {
+          id: "icdr-ch7-10-idr-sme-igp",
+          chapter: "CH_VII_X",
+          regBadge: "Regulation 181–226, 227–281 & 282–292",
+          chapterTag: "Chapters VII–X • IDRs, SME IPO & Innovators Growth Platform",
+          title: "Indian Depository Receipts (IDRs), SME Exchange IPOs & Innovators Growth Platform (IGP)",
+          statutoryText:
+            "Chapters VII–VIII govern foreign companies raising capital in India via IDRs; Chapter IX (Regs. 227–281) provides a dedicated lighter regime for SME IPOs; and Chapter X (Regs. 282–292) governs listing of high-growth startups on the Innovators Growth Platform (IGP).",
+          bullets: [
+            "<strong>Indian Depository Receipts — IDRs [Ch. VII & VIII • Regs. 181–226]:</strong> Issuing foreign company must be listed in its home country for at least 3 immediately preceding years, have a track record of compliance, minimum issue size of ₹50 crore, at least 50% allocation to QIBs, minimum 30% to Retail Individual Investors, and automatic fungibility into underlying shares is restricted unless permitted by RBI/SEBI.",
+            "<strong>SME IPO Eligibility & Capital Cap [Ch. IX • Reg. 229]:</strong> Applicable to an issuer whose post-issue face value capital does not exceed ₹25 crore (if post-issue paid-up capital is ≤ ₹10 crore, listing is mandatory on SME Exchange; if > ₹10 crore and up to ₹25 crore, issuer has option to list on SME Exchange or Main Board). Migration from SME Exchange to Main Board requires Special Resolution where votes cast by non-promoter shareholders in favour are at least 2 times the votes cast against [Reg. 277].",
+            "<strong>SME IPO Safeguards [Regs. 260, 261 & 267]:</strong> 100% underwriting is mandatory (at least 15% by Merchant Banker on its own account); Compulsory Market Making for a minimum period of 3 years from listing; Minimum application size & trading lot is ₹1,00,000 (₹1 lakh); DRHP is filed with SME Exchange (no SEBI pre-vetting).",
+            "<strong>Innovators Growth Platform — IGP [Ch. X • Regs. 282–292]:</strong> Designed for issuers intensive in use of technology, IT, intellectual property, data analytics, bio-technology, or nano-technology. At least 25% of pre-issue capital must have been held for at least 1 year by QIBs, Innovators Growth Platform Investors, Family Trusts with net worth > ₹500 crore, or Accredited Investors. Minimum application size is ₹2 lakh; minimum 50 allottees; lock-in is 6 months (exemptions for VCF/AIF/FVCI)."
+          ],
+          csTrap:
+            "Remember the minimum application sizes across platforms: Main Board IPO = ₹10,000–₹15,000 (1 lot); SME IPO = ₹1,00,000 (₹1 lakh); Innovators Growth Platform (IGP) = ₹2,00,000 (₹2 lakh)!"
+        },
+        {
+          id: "icdr-ch11-12-bonus-misc",
+          chapter: "CH_XI_XII",
+          regBadge: "Regulation 293 to 302",
+          chapterTag: "Chapters XI & XII • Bonus Issue, Relaxations & CS Duties",
+          title: "Bonus Issue Conditions (Reg. 293), Completion Timelines (Reg. 295) & Power to Relax",
+          statutoryText:
+            "Chapter XI (Regs. 293–295) prescribes strict conditions and completion deadlines for Bonus Issues by listed entities, while Chapter XII (Regs. 296–302) covers directions, power to relax enforcement, repeal/savings, and compliance accountability.",
+          bullets: [
+            "<strong>Conditions for Bonus Issue [Reg. 293]:</strong> (a) Authorized by Articles of Association (if not, pass Special Resolution to alter AoA first); (b) Not defaulted in payment of interest or principal in respect of fixed deposits or debt securities issued by it; (c) Not defaulted in respect of payment of statutory dues of employees (PF, gratuity, bonus); (d) Outstanding partly paid-up shares, if any, on the date of allotment of bonus shares must be made fully paid-up; (e) None of the promoters or directors is a Fugitive Economic Offender.",
+            "<strong>Permissible Reserves & Restrictions [Reg. 294]:</strong> Bonus shares can be issued ONLY out of free reserves, securities premium account, or capital redemption reserve account built out of genuine profits/securities premium collected in cash. Reserves created by revaluation of fixed assets CANNOT be capitalized for issuing bonus shares. Bonus issue cannot be made in lieu of dividend.",
+            "<strong>Completion Timeline [Reg. 295]:</strong> An issuer announcing a bonus issue after Board approval must implement/complete the bonus issue within 15 days from the date of approval by its Board of Directors where shareholders' approval is NOT required (e.g., sufficient authorized capital exists and AoA authorizes). Where shareholders' approval IS required, bonus issue must be completed within 2 months from the date of Board meeting.",
+            "<strong>Power to Relax Strict Enforcement [Reg. 300]:</strong> SEBI may exempt any person or class of persons from strict enforcement of any provision of ICDR in the interest of investors or securities market development (including regulatory sandbox testing for fintech/market innovations)."
+          ],
+          csTrap:
+            "Bonus Issue Timeline Trap [Reg. 295]: 15 days from Board approval when NO shareholder approval is required vs. 2 months from Board meeting when shareholder approval IS required—and once announced by the Board, a bonus issue CANNOT be withdrawn!"
+        }
+      ];
+
+      /* =========================================================================
+         COMPLIANCE MATRICES & STATUTORY TIMELINES DATA
+         ========================================================================= */
+      const eligibilityMatrix = [
+        {
+          parameter: "Statutory Basis",
+          reg61: "Regulation 6(1) — Profitability Track Record Route",
+          reg62: "Regulation 6(2) — Alternative QIB Route"
+        },
+        {
+          parameter: "Net Tangible Assets",
+          reg61: "At least ₹3 crore in EACH of preceding 3 full years (max 50% in monetary assets unless committed)",
+          reg62: "No minimum Net Tangible Assets requirement"
+        },
+        {
+          parameter: "Operating Profit Track Record",
+          reg61: "Minimum average consolidated pre-tax operating profit of ₹15 crore in 3 most profitable years out of preceding 5 years",
+          reg62: "No operating profit track record required"
+        },
+        {
+          parameter: "Net Worth",
+          reg61: "At least ₹1 crore in EACH of preceding 3 full years",
+          reg62: "No minimum Net Worth requirement"
+        },
+        {
+          parameter: "Issue Mechanism",
+          reg61: "Book Building OR Fixed Price Issue",
+          reg62: "Mandatory Book Building Process ONLY"
+        },
+        {
+          parameter: "Net Offer Allocation Split",
+          reg61: "QIB: Max 50% (5% to MFs) | NII: Min 15% | RII: Min 35%",
+          reg62: "QIB: Min 75% | NII: Max 15% | RII: Max 10%"
+        }
+      ];
+
+      const lockInMatrix = [
+        {
+          category: "Minimum Promoters' Contribution (20% of Post-Issue Capital)",
+          issueType: "Main Board IPO (Reg. 16)",
+          duration: "18 Months from allotment (3 Years if majority fresh issue proceeds used for Capex)",
+          notes: "Exempt if issuer has no identifiable promoter"
+        },
+        {
+          category: "Promoter Shareholding in Excess of 20% MPC",
+          issueType: "Main Board IPO (Reg. 16)",
+          duration: "6 Months from date of allotment",
+          notes: "Applies to all excess promoter shares"
+        },
+        {
+          category: "Pre-Issue Capital Held by Non-Promoters",
+          issueType: "Main Board IPO (Reg. 17)",
+          duration: "6 Months from date of allotment",
+          notes: "Exempts ESOP shares & VCF/Cat I-II AIF/FVCI held ≥6 months"
+        },
+        {
+          category: "Anchor Investors (QIBs investing ≥ ₹10 Cr)",
+          issueType: "Main Board IPO (Schedule XIII)",
+          duration: "50% for 30 Days & remaining 50% for 90 Days from allotment",
+          notes: "Up to 60% of QIB bucket can be allocated to Anchors"
+        },
+        {
+          category: "Preferential Issue — Promoters / Promoter Group",
+          issueType: "Preferential Issue (Reg. 167)",
+          duration: "18 Months (up to 20% of capital) & 6 Months (excess over 20%)",
+          notes: "Counted from date of trading approval"
+        },
+        {
+          category: "Preferential Issue — Non-Promoter Allottees",
+          issueType: "Preferential Issue (Reg. 167)",
+          duration: "6 Months from date of trading approval",
+          notes: "Pre-preferential holding also locked in up to 90 trading days"
+        },
+        {
+          category: "Qualified Institutions Placement (QIP) Allottees",
+          issueType: "QIP (Reg. 178)",
+          duration: "1 Year from allotment (except sale on recognised stock exchange)",
+          notes: "On-market secondary sale allowed immediately; off-market barred"
+        }
+      ];
+
+      const timelinesMatrix = [
+        {
+          stage: "DRHP Public Comments [Reg. 26]",
+          timeline: "At least 21 days from hosting on SEBI/Exchange websites",
+          action: "BRLMs file statement of public comments & changes with SEBI within 2 days of closure"
+        },
+        {
+          stage: "Price Band Advertisement [Reg. 29]",
+          timeline: "At least 2 working days prior to IPO opening",
+          action: "Cap price ≤ 120% of floor price and ≥ 105% of floor price"
+        },
+        {
+          stage: "Anchor Investor Bidding [Schedule XIII]",
+          timeline: "1 working day prior to Public Issue opening date",
+          action: "Min ₹10 crore application (₹2 crore for SME IPO)"
+        },
+        {
+          stage: "Public Issue Subscription Window [Reg. 46]",
+          timeline: "Minimum 3 working days; Maximum 10 working days",
+          action: "Extended by min 3 working days if price band is revised"
+        },
+        {
+          stage: "Refund / Unblocking for <90% Subscription [Reg. 45]",
+          timeline: "Within 4 days from closure of the issue",
+          action: "Mandatory if minimum 90% subscription is not received"
+        },
+        {
+          stage: "Basis of Allotment & Listing [Reg. 51 / SEBI Circular]",
+          timeline: "Listing & Trading commencement within T+3 working days",
+          action: "T = Issue Closing Date; ASBA/UPI mandates executed on T+1"
+        },
+        {
+          stage: "Green Shoe Stabilization Window [Reg. 57]",
+          timeline: "Maximum 30 days from date of trading permission",
+          action: "Over-allotment capped at 15% of issue size"
+        },
+        {
+          stage: "Preferential Issue Allotment [Reg. 170]",
+          timeline: "Within 15 days from passing Special Resolution",
+          action: "Or within 15 days from regulatory/statutory approval, if applicable"
+        },
+        {
+          stage: "QIP Special Resolution Validity [Reg. 172]",
+          timeline: "Allotment completed within 365 days from passing SR",
+          action: "Relevant Date = Board/Committee meeting opening the QIP"
+        },
+        {
+          stage: "Bonus Issue Implementation [Reg. 295]",
+          timeline: "15 days from Board approval (no GM) | 2 months (if GM required)",
+          action: "Cannot be withdrawn once announced by Board"
+        }
+      ];
+
+      /* =========================================================================
+         12 CS PROFESSIONAL SCENARIO MCQS
+         ========================================================================= */
+      const quizData = [
+        {
+          id: "icdr-q1",
+          tag: "Reg. 6(1) vs Reg. 6(2) • IPO Eligibility & Allocation",
+          scenario: "NovaTech Ltd., an unlisted AI infrastructure company, has Net Tangible Assets of ₹4 crore and Net Worth of ₹2 crore in each of the last 3 years, but its average pre-tax operating profit over the 3 most profitable years out of the last 5 years is ₹9 crore (below ₹15 crore). It proposes a ₹500 crore Main Board IPO.",
+          question: "Under which route can NovaTech Ltd. launch its Main Board IPO, and what minimum percentage of the Net Offer must be allocated to QIBs?",
+          options: [
+            "Regulation 6(1) route; maximum 50% to QIBs",
+            "Regulation 6(2) QIB route via mandatory Book Building; at least 75% of the Net Offer must be allotted to QIBs",
+            "It is completely barred from Main Board IPO until operating profit hits ₹15 crore",
+            "SME IPO route under Chapter IX with 50% QIB allocation"
+          ],
+          correct: 1,
+          explanation: "Since NovaTech Ltd. falls short of the ₹15 crore average operating profit requirement under Reg. 6(1)(b), it can access the Main Board ONLY under Regulation 6(2) through mandatory Book Building, where at least 75% of the Net Offer must be allotted to QIBs (and NII ≤ 15%, RII ≤ 10%)."
+        },
+        {
+          id: "icdr-q2",
+          tag: "Reg. 41 • Monitoring Agency Threshold",
+          scenario: "Apex Manufacturing Ltd. files a DRHP for a ₹240 crore IPO comprising a Fresh Issue of ₹85 crore and an Offer for Sale (OFS) of ₹155 crore by existing private equity investors.",
+          question: "Is Apex Manufacturing Ltd. mandatorily required to appoint a Monitoring Agency under Regulation 41?",
+          options: [
+            "Yes, because total IPO size (₹240 crore) exceeds ₹100 crore",
+            "No, because Regulation 41 applies only where the issue size EXCLUDING Offer for Sale exceeds ₹100 crore, and the Fresh Issue here is ₹85 crore",
+            "Yes, every Main Board IPO requires a Monitoring Agency irrespective of issue size",
+            "Only if the issue is made under Regulation 6(2)"
+          ],
+          correct: 1,
+          explanation: "Under Regulation 41(1), a Monitoring Agency (a SEBI-registered Credit Rating Agency) is mandatory only when the issue size, EXCLUDING Offer for Sale by selling shareholders, exceeds ₹100 crore. Here, the Fresh Issue is ₹85 crore, so Reg. 41 is not triggered."
+        },
+        {
+          id: "icdr-q3",
+          tag: "Reg. 16 • Promoter Lock-in Duration",
+          scenario: "Zenith Energy Ltd. raises ₹400 crore via Fresh Issue in its IPO, out of which ₹260 crore (65%) is earmarked for setting up a new solar manufacturing plant (Capital Expenditure). The promoters hold 55% of the post-issue equity capital.",
+          question: "What are the statutory lock-in periods applicable to the Promoters' 55% post-issue shareholding?",
+          options: [
+            "20% MPC locked in for 18 months; remaining 35% locked in for 6 months",
+            "20% MPC locked in for 3 years (because majority of fresh issue proceeds is utilized for Capex); remaining 35% excess holding locked in for 6 months",
+            "Entire 55% locked in for 3 years",
+            "20% MPC locked in for 1 year; remaining 35% free from lock-in"
+          ],
+          correct: 1,
+          explanation: "Under Regulation 16(1), the Minimum Promoters' Contribution (20% of post-issue capital) is locked in for 18 months normally, EXCEPT where the majority of issue proceeds (excluding OFS) is proposed to be utilized for capital expenditure—in which case the MPC lock-in extends to 3 years. Excess promoter holding above 20% (35% here) is locked in for 6 months."
+        },
+        {
+          id: "icdr-q4",
+          tag: "Reg. 29 & 30 • Price Band & Anchor Pricing",
+          scenario: "In a book-built IPO, the Floor Price is fixed at ₹200 per equity share. Anchor Investors are allocated shares at ₹230 per share on the Anchor Bidding Date. Following strong demand, the final Cut-off / Issue Price is discovered at ₹240 per share.",
+          question: "Check whether the price band is valid and what obligation arises for the Anchor Investors:",
+          options: [
+            "Price band is invalid because ₹240 exceeds 110% of ₹200; Anchor Investors need not pay anything extra",
+            "Price band is valid (cap ₹240 is within the 120% limit of ₹200), and Anchor Investors MUST pay the ₹10 per share differential (₹240 minus ₹230)",
+            "Anchor Investors get a ₹10 discount as a loyalty incentive",
+            "Retail investors must pay ₹250 while Anchor Investors pay ₹230"
+          ],
+          correct: 1,
+          explanation: "Under Reg. 29, the cap price can be up to 120% of the floor price (120% of ₹200 = ₹240, so valid). Under Reg. 30(3), if the final issue price fixed after book building is higher than the price at which allocation was made to Anchor Investors, the Anchor Investors MUST pay the differential amount."
+        },
+        {
+          id: "icdr-q5",
+          tag: "Reg. 163 & 164 • Preferential Issue & PCS Role",
+          scenario: "Delta Listed Ltd. proposes a Preferential Issue of equity shares to a strategic investor (exceeding 5% of post-issue capital). The General Meeting of shareholders is scheduled for June 30.",
+          question: "Which set of compliances is mandatory under Chapter V of SEBI ICDR?",
+          options: [
+            "Relevant Date is June 15; Statutory Auditor certificate only; lock-in of 3 years",
+            "Relevant Date is May 31 (30 days prior to June 30); Registered Valuer report (since >5% allotment); Practicing Company Secretary (PCS) certificate placed before GM under Reg. 163(2); and 6-month lock-in for non-promoter allottee",
+            "Relevant Date is the date of Board meeting; 5% discount permitted; 1-year lock-in",
+            "No shareholder resolution is required up to 10% dilution"
+          ],
+          correct: 1,
+          explanation: "Under Reg. 161, Relevant Date is 30 days prior to the shareholders' meeting (May 31). Under Reg. 163(2), a PCS compliance certificate must be placed before the GM. Under Reg. 166A, allotment >5% requires a Registered Valuer report, and under Reg. 167(2), non-promoter preferential shares are locked in for 6 months."
+        },
+        {
+          id: "icdr-q6",
+          tag: "Reg. 171–179 • QIP Rules",
+          scenario: "Metro Infra Ltd. passes a Special Resolution on April 10 approving a ₹400 crore QIP. Its Board Committee meets on August 20 to open the QIP issue. Three QIBs apply, and one large Sovereign Wealth Fund seeks 65% of the entire QIP size.",
+          question: "Identify the correct legal position under Chapter VI (QIP):",
+          options: [
+            "The QIP is invalid because the SR lapsed after 15 days; single QIB can take 65%",
+            "The SR is valid (valid for 365 days), Relevant Date is August 20, minimum 5 allottees are required (issue > ₹250 cr), and NO single QIB can be allotted more than 50% of the issue size",
+            "Minimum 2 allottees are required and 10% discount on floor price is allowed",
+            "QIP shares cannot be sold even on the stock exchange for 3 years"
+          ],
+          correct: 1,
+          explanation: "Under Reg. 172, QIP Special Resolution is valid for 365 days. Under Reg. 171(b), Relevant Date is the Board/Committee meeting opening the issue (August 20). Under Reg. 179, since issue size exceeds ₹250 crore, at least 5 allottees are required, and no single allottee (including same-group QIBs) can receive more than 50% of the issue size."
+        },
+        {
+          id: "icdr-q7",
+          tag: "Reg. 99 • Fast Track Rights Issue",
+          scenario: "Vanguard Textiles Ltd. (listed on NSE & BSE for 5 years) plans a ₹180 crore Rights Issue under the Fast Track route. Its average market capitalization of public shareholding is ₹210 crore, and 98% of investor complaints have been redressed.",
+          question: "Can Vanguard Textiles Ltd. proceed under the Fast Track Rights Issue route (Reg. 99)?",
+          options: [
+            "Yes, because it has been listed for more than 3 years and redressed >95% complaints",
+            "No, because Regulation 99 requires an average market capitalization of PUBLIC SHAREHOLDING of at least ₹250 crore, whereas Vanguard's is ₹210 crore",
+            "Yes, because ₹200 crore is the limit for Fast Track Rights Issue",
+            "No, Fast Track route is only available for issues above ₹500 crore"
+          ],
+          correct: 1,
+          explanation: "Under Regulation 99(1)(b), one of the mandatory cumulative conditions for a Fast Track Rights Issue is that the average market capitalization of public shareholding of the issuer must be at least ₹250 crore."
+        },
+        {
+          id: "icdr-q8",
+          tag: "Reg. 229, 261 & 277 • SME IPO & Migration",
+          scenario: "SparkTech Pvt. Ltd. plans an SME IPO after which its post-issue paid-up face value capital will be ₹18 crore.",
+          question: "Which statement is accurate regarding SparkTech's listing options, market making, and future migration to the Main Board?",
+          options: [
+            "It must list only on Main Board because capital exceeds ₹10 crore",
+            "Since post-issue capital is between ₹10 crore and ₹25 crore, it has the option to list on SME Exchange or Main Board; on SME Exchange, compulsory market making applies for 3 years, and Main Board migration requires SR with public shareholder votes in favour ≥ 2x votes against",
+            "Market making is required for 1 year and minimum application size is ₹15,000",
+            "DRHP must be approved by SEBI prior to SME Exchange filing"
+          ],
+          correct: 1,
+          explanation: "Under Reg. 229, post-issue capital ≤ ₹10 crore mandates SME listing, while > ₹10 crore up to ₹25 crore gives an option between SME Exchange and Main Board. Under Reg. 261, compulsory market making applies for 3 years, and under Reg. 277, migration to Main Board requires a Special Resolution where votes cast by non-promoter shareholders in favour are at least twice the votes cast against."
+        },
+        {
+          id: "icdr-q9",
+          tag: "Reg. 293–295 • Bonus Issue",
+          scenario: "On May 1, the Board of Directors of Royal Motors Ltd. approves a 1:1 Bonus Issue. The company already has sufficient authorized share capital and its Articles of Association authorize capitalization of reserves, so no General Meeting is required. Part of its reserves comprises ₹80 crore of Fixed Asset Revaluation Reserve.",
+          question: "Can the Revaluation Reserve be used, and by what latest date must the Bonus Issue be completed?",
+          options: [
+            "Revaluation Reserve can be used; complete within 2 months (by July 1)",
+            "Revaluation Reserve CANNOT be capitalized for Bonus Issue; and since no shareholder approval is required, the Bonus Issue must be completed within 15 days of Board approval (by May 16)",
+            "Revaluation Reserve can be used if audited; complete within 30 days",
+            "The Board can later withdraw the bonus issue if market conditions change"
+          ],
+          correct: 1,
+          explanation: "Under Reg. 294(3), reserves created by revaluation of fixed assets cannot be capitalized for bonus issues. Under Reg. 295(1), where no shareholders' approval is required, the bonus issue must be implemented within 15 days from the date of Board approval (and cannot be withdrawn once announced)."
+        },
+        {
+          id: "icdr-q10",
+          tag: "Reg. 57 • Green Shoe Option",
+          scenario: "In a ₹1,000 crore Main Board IPO, the issuer activates the Green Shoe Option to stabilize post-listing share price volatility.",
+          question: "What is the maximum over-allotment permitted under the Green Shoe Option and the maximum stabilization period?",
+          options: [
+            "Up to 10% of issue size; maximum 15 days",
+            "Up to 15% of issue size; maximum 30 days from the date of trading permission",
+            "Up to 25% of issue size; maximum 60 days",
+            "Up to 20% of issue size; maximum 45 days"
+          ],
+          correct: 1,
+          explanation: "Under Regulation 57, the Green Shoe Option allows the Stabilizing Agent to over-allot equity shares (borrowed from promoters/pre-issue shareholders) up to 15% of the issue size, for a maximum stabilization period of 30 days from the date of receipt of trading permission from the stock exchanges."
+        },
+        {
+          id: "icdr-q11",
+          tag: "Reg. 282–292 • Innovators Growth Platform (IGP)",
+          scenario: "BioGene Analytics Ltd., a biotech startup, applies for listing on the Innovators Growth Platform (IGP). 30% of its pre-issue capital has been held for the past 14 months by a SEBI-registered Category II AIF and an Accredited Investor.",
+          question: "Does BioGene satisfy the pre-issue capital holding eligibility for IGP, and what is the minimum application size?",
+          options: [
+            "No, because 50% pre-issue holding for 3 years is required; minimum application ₹10 lakh",
+            "Yes, because at least 25% of pre-issue capital has been held for at least 1 year by eligible IGP investors (AIF/Accredited Investors), and the minimum application size on IGP is ₹2 lakh",
+            "Yes, minimum application size is ₹15,000",
+            "No, Accredited Investors are not eligible investors for IGP"
+          ],
+          correct: 1,
+          explanation: "Under Reg. 283, an issuer is eligible for IGP listing if at least 25% of its pre-issue capital is held for at least 1 year by QIBs, IGP Investors, Family Trusts (net worth > ₹500 cr), or Accredited Investors. Under Reg. 287, the minimum application size on IGP is ₹2 lakh."
+        },
+        {
+          id: "icdr-q12",
+          tag: "Reg. 162 & 169 • Convertible Warrants in Preferential Issue",
+          scenario: "On January 10, 2026, a listed company allots 10,00,000 Convertible Warrants on a preferential basis at an exercise price of ₹100 per warrant (total ₹10 crore). The allottee pays ₹2.50 crore upfront on January 10, 2026, and fails to pay the balance ₹7.50 crore by July 9, 2027 (18 months).",
+          question: "What happens to the warrants and the ₹2.50 crore paid upfront under Regulation 169?",
+          options: [
+            "The company must refund the ₹2.50 crore to the allottee without interest",
+            "The warrants lapse because maximum tenure of 18 months expired, and the upfront consideration of ₹2.50 crore (25%) stands FORFEITED by the issuer",
+            "The tenure automatically extends by another 12 months",
+            "Pro-rata 2,50,000 equity shares must be allotted against the ₹2.50 crore paid"
+          ],
+          correct: 1,
+          explanation: "Under Reg. 162, the tenure of convertible securities issued on a preferential basis cannot exceed 18 months from allotment. Under Reg. 169(2)–(3), at least 25% consideration is payable upfront, and if the warrant holder does not exercise the option within 18 months, the consideration paid upfront stands forfeited by the issuer."
+        }
+      ];
+
+      /* =========================================================================
+         HELPER & RENDER FUNCTIONS
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateHeaderStats() {
+        const pill = document.getElementById("statsPill");
+        if (!pill) return;
+        pill.innerHTML =
+          '<span class="star-count">★ ' +
+          state.starred.length +
+          ' Starred</span><span>•</span><span>Quiz ' +
+          state.quizScore +
+          "/" +
+          quizData.length +
+          "</span>";
+      }
+
+      function getFilteredCards() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        const chapter = document.getElementById("chapterSelect")?.value || "ALL";
+
+        return cardsData.filter(function (item) {
+          const matchChapter = chapter === "ALL" || item.chapter === chapter;
+          const matchStar = activeTab !== "STARRED" || state.starred.indexOf(item.id) !== -1;
+          const corpus = (
+            item.regBadge +
+            " " +
+            item.chapterTag +
+            " " +
+            item.title +
+            " " +
+            item.statutoryText +
+            " " +
+            item.bullets.join(" ") +
+            " " +
+            item.csTrap
+          ).toLowerCase();
+          const matchSearch = !query || corpus.indexOf(query) !== -1;
+          return matchChapter && matchStar && matchSearch;
+        });
+      }
+
+      function toggleStar(id) {
+        const idx = state.starred.indexOf(id);
+        if (idx !== -1) {
+          state.starred.splice(idx, 1);
+        } else {
+          state.starred.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function toggleCollapse(id) {
+        const idx = state.collapsed.indexOf(id);
+        if (idx !== -1) {
+          state.collapsed.splice(idx, 1);
+        } else {
+          state.collapsed.push(id);
+        }
+        saveState();
+        render();
+      }
+
+      function answerQuiz(qId, chosenIndex, correctIndex) {
+        if (state.quizAnswers[qId] !== undefined) return;
+        state.quizAnswers[qId] = chosenIndex;
+        if (chosenIndex === correctIndex) {
+          state.quizScore += 1;
+        }
+        saveState();
+        render();
+      }
+
+      function resetQuiz() {
+        state.quizAnswers = {};
+        state.quizScore = 0;
+        saveState();
+        render();
+      }
+
+      function setTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        render();
+      }
+
+      function renderCardHtml(item, allowCollapse) {
+        const starred = state.starred.indexOf(item.id) !== -1;
+        const isCollapsed = allowCollapse && state.collapsed.indexOf(item.id) !== -1;
+
+        return (
+          '<article class="study-card ' +
+          (starred ? "is-starred" : "") +
+          '">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(item.regBadge) +
+          "</span>" +
+          '<span class="chapter-badge">' +
+          escapeHtml(item.chapterTag) +
+          "</span>" +
+          "</div>" +
+          '<h2 class="card-title">' +
+          escapeHtml(item.title) +
+          "</h2>" +
+          "</div>" +
+          '<button type="button" class="star-btn ' +
+          (starred ? "starred" : "") +
+          '" data-star-id="' +
+          escapeHtml(item.id) +
+          '" title="Star / Unstar for Revision">★</button>' +
+          "</div>" +
+          '<p class="statutory-text">' +
+          escapeHtml(item.statutoryText) +
+          "</p>" +
+          (allowCollapse
+            ? '<button type="button" class="toggle-details-btn" data-collapse-id="' +
+              escapeHtml(item.id) +
+              '">' +
+              (isCollapsed ? "▸ Expand Key Thresholds & CS Trap" : "▾ Collapse Details") +
+              "</button>"
+            : "") +
+          '<div class="collapsible-body ' +
+          (isCollapsed ? "collapsed" : "") +
+          '">' +
+          '<div class="section-label">Key Thresholds, Numbers &amp; Statutory Rules</div>' +
+          '<ul class="detail-list">' +
+          item.bullets
+            .map(function (b) {
+              return "<li>" + b + "</li>";
+            })
+            .join("") +
+          "</ul>" +
+          '<div class="cs-trap-box"><strong>CS Exam &amp; Practical Trap:</strong> ' +
+          escapeHtml(item.csTrap) +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function renderSlides(filteredCards) {
+        if (!filteredCards.length) {
+          return '<div class="empty-state">No ICDR cards match your current search or chapter filter.</div>';
+        }
+        if (state.slideIndex >= filteredCards.length) {
+          state.slideIndex = 0;
+        }
+        if (state.slideIndex < 0) {
+          state.slideIndex = filteredCards.length - 1;
+        }
+        const current = filteredCards[state.slideIndex];
+        const starred = state.starred.indexOf(current.id) !== -1;
+        const pct = Math.round(((state.slideIndex + 1) / filteredCards.length) * 100);
+
+        const bodyHtml = state.slideRevealed
+          ? '<div class="section-label">Key Thresholds, Numbers &amp; Statutory Rules</div>' +
+            '<ul class="detail-list">' +
+            current.bullets
+              .map(function (b) {
+                return "<li>" + b + "</li>";
+              })
+              .join("") +
+            "</ul>" +
+            '<div class="cs-trap-box"><strong>CS Exam &amp; Practical Trap:</strong> ' +
+            escapeHtml(current.csTrap) +
+            "</div>"
+          : '<div class="flashcard-recall-mask">' +
+            '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Active Recall Mode: Recall the exact thresholds, percentages, and timelines before revealing!</div>' +
+            '<button type="button" class="reveal-btn" id="revealSlideBtn">Flip / Reveal Key Takeaways &amp; CS Trap</button>' +
+            "</div>";
+
+        return (
+          '<div class="slide-shell">' +
+          "<div>" +
+          '<div class="slide-progress-bar"><div class="slide-progress-fill" style="width:' +
+          pct +
+          '%"></div></div>' +
+          '<article class="study-card ' +
+          (starred ? "is-starred" : "") +
+          '" style="margin-bottom:0;">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(current.regBadge) +
+          "</span>" +
+          '<span class="chapter-badge">' +
+          escapeHtml(current.chapterTag) +
+          "</span>" +
+          "</div>" +
+          '<h2 class="card-title">' +
+          escapeHtml(current.title) +
+          "</h2>" +
+          "</div>" +
+          '<button type="button" class="star-btn ' +
+          (starred ? "starred" : "") +
+          '" data-star-id="' +
+          escapeHtml(current.id) +
+          '" title="Star / Unstar">★</button>' +
+          "</div>" +
+          '<p class="statutory-text">' +
+          escapeHtml(current.statutoryText) +
+          "</p>" +
+          bodyHtml +
+          "</article>" +
+          "</div>" +
+          '<div class="slide-controls">' +
+          '<button type="button" class="slide-nav-btn" id="prevSlideBtn" ' +
+          (state.slideIndex === 0 ? "disabled" : "") +
+          ">← Previous</button>" +
+          '<div class="slide-counter">Card ' +
+          (state.slideIndex + 1) +
+          " of " +
+          filteredCards.length +
+          "</div>" +
+          '<button type="button" class="slide-nav-btn primary" id="nextSlideBtn" ' +
+          (state.slideIndex === filteredCards.length - 1 ? "disabled" : "") +
+          ">Next →</button>" +
+          "</div>" +
+          "</div>"
+        );
+      }
+
+      function renderMatrix() {
+        const eligRows = eligibilityMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.parameter) +
+              "</strong></td><td>" +
+              escapeHtml(r.reg61) +
+              "</td><td>" +
+              escapeHtml(r.reg62) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const lockRows = lockInMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.category) +
+              "</strong></td><td>" +
+              escapeHtml(r.issueType) +
+              "</td><td><strong>" +
+              escapeHtml(r.duration) +
+              "</strong></td><td>" +
+              escapeHtml(r.notes) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        const timeRows = timelinesMatrix
+          .map(function (r) {
+            return (
+              "<tr><td><strong>" +
+              escapeHtml(r.stage) +
+              "</strong></td><td><strong>" +
+              escapeHtml(r.timeline) +
+              "</strong></td><td>" +
+              escapeHtml(r.action) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        return (
+          '<div class="matrix-section-title">1. Main Board IPO Eligibility &amp; Allocation Buckets: Reg. 6(1) vs. Reg. 6(2)</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Parameter</th><th>Reg. 6(1) Profitability Route</th><th>Reg. 6(2) QIB Route</th></tr></thead>" +
+          "<tbody>" +
+          eligRows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">2. Minimum Promoters\' Contribution (MPC) &amp; Statutory Lock-in Matrix</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Shareholder / Investor Category</th><th>Issue Type &amp; Regulation</th><th>Lock-in Duration</th><th>Key Statutory Caveat</th></tr></thead>" +
+          "<tbody>" +
+          lockRows +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">3. Master Pre-Issue, Post-Issue &amp; Corporate Action Timelines</div>' +
+          '<div class="table-container"><table>' +
+          "<thead><tr><th>Stage / Regulation</th><th>Statutory Timeline</th><th>Compliance Action / Condition</th></tr></thead>" +
+          "<tbody>" +
+          timeRows +
+          "</tbody></table></div>"
+        );
+      }
+
+      function renderQuiz() {
+        const answeredCount = Object.keys(state.quizAnswers).length;
+        const headerHtml =
+          '<div class="quiz-banner">' +
+          "<div><strong>CS Professional Caselet Assessment:</strong> " +
+          state.quizScore +
+          " / " +
+          quizData.length +
+          " Correct (" +
+          answeredCount +
+          " of " +
+          quizData.length +
+          " attempted)</div>" +
+          '<button type="button" class="reset-btn" id="resetQuizBtn">Reset Quiz Progress</button>' +
+          "</div>";
+
+        const cardsHtml = quizData
+          .map(function (q, idx) {
+            const chosen = state.quizAnswers[q.id];
+            const optionsHtml = q.options
+              .map(function (opt, optIdx) {
+                let cls = "option-btn";
+                if (chosen !== undefined) {
+                  if (optIdx === q.correct) cls += " correct";
+                  else if (optIdx === chosen) cls += " wrong";
+                }
+                return (
+                  '<button type="button" class="' +
+                  cls +
+                  '" data-qid="' +
+                  escapeHtml(q.id) +
+                  '" data-opt="' +
+                  optIdx +
+                  '" data-ans="' +
+                  q.correct +
+                  '" ' +
+                  (chosen !== undefined ? "disabled" : "") +
+                  ">" +
+                  String.fromCharCode(65 + optIdx) +
+                  ". " +
+                  escapeHtml(opt) +
+                  "</button>"
+                );
+              })
+              .join("");
+
+            return (
+              '<article class="study-card">' +
+              '<div class="badge-row"><span class="reg-badge">Caselet ' +
+              (idx + 1) +
+              " of " +
+              quizData.length +
+              '</span><span class="chapter-badge">' +
+              escapeHtml(q.tag) +
+              "</span></div>" +
+              '<div class="scenario-box"><strong>Facts / Scenario:</strong> ' +
+              escapeHtml(q.scenario) +
+              "</div>" +
+              '<div class="quiz-question">' +
+              escapeHtml(q.question) +
+              "</div>" +
+              optionsHtml +
+              (chosen !== undefined
+                ? '<div class="explanation-box"><strong>Statutory Reasoning:</strong> ' +
+                  escapeHtml(q.explanation) +
+                  "</div>"
+                : "") +
+              "</article>"
+            );
+          })
+          .join("");
+
+        return headerHtml + cardsHtml;
+      }
+
+      function render() {
+        const main = document.getElementById("appMain");
+        if (!main) return;
+
+        if (activeTab === "MATRIX") {
+          main.innerHTML = renderMatrix();
+          return;
+        }
+
+        if (activeTab === "QUIZ") {
+          main.innerHTML = renderQuiz();
+          const resetBtn = document.getElementById("resetQuizBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", resetQuiz);
+          }
+          main.querySelectorAll(".option-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const qId = btn.getAttribute("data-qid");
+              const opt = parseInt(btn.getAttribute("data-opt"), 10);
+              const ans = parseInt(btn.getAttribute("data-ans"), 10);
+              answerQuiz(qId, opt, ans);
+            });
+          });
+          return;
+        }
+
+        const filtered = getFilteredCards();
+
+        if (activeTab === "SLIDES") {
+          main.innerHTML = renderSlides(filtered);
+          const revealBtn = document.getElementById("revealSlideBtn");
+          const prevBtn = document.getElementById("prevSlideBtn");
+          const nextBtn = document.getElementById("nextSlideBtn");
+
+          if (revealBtn) {
+            revealBtn.addEventListener("click", function () {
+              state.slideRevealed = true;
+              saveState();
+              render();
+            });
+          }
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+              if (state.slideIndex > 0) {
+                state.slideIndex -= 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              if (state.slideIndex < filtered.length - 1) {
+                state.slideIndex += 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+        } else {
+          if (!filtered.length) {
+            main.innerHTML =
+              '<div class="empty-state">' +
+              (activeTab === "STARRED"
+                ? "No starred ICDR cards yet. Tap ★ on any regulation card to bookmark it for high-yield revision."
+                : "No matching ICDR regulations found for your search or chapter filter.") +
+              "</div>";
+            return;
+          }
+          main.innerHTML =
+            '<div class="result-bar"><span>Showing ' +
+            filtered.length +
+            " of " +
+            cardsData.length +
+            " Deep ICDR Modules</span><span>Tap ★ to bookmark • Collapse/Expand cards as needed</span></div>" +
+            filtered
+              .map(function (item) {
+                return renderCardHtml(item, true);
+              })
+              .join("");
+        }
+
+        main.querySelectorAll(".star-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-star-id");
+            if (id) toggleStar(id);
+          });
+        });
+
+        main.querySelectorAll(".toggle-details-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-collapse-id");
+            if (id) toggleCollapse(id);
+          });
+        });
+      }
+
+      /* =========================================================================
+         EVENT LISTENERS & INITIALIZATION
+         ========================================================================= */
+      document.getElementById("searchInput").addEventListener("input", function () {
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.getElementById("chapterSelect").addEventListener("change", function () {
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (activeTab !== "SLIDES") return;
+        const filtered = getFilteredCards();
+        if (!filtered.length) return;
+        if (e.key === "ArrowRight" && state.slideIndex < filtered.length - 1) {
+          state.slideIndex += 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.slideIndex > 0) {
+          state.slideIndex -= 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        }
+      });
+
+      updateHeaderStats();
+      render();
+    })();
+  </script>
+</body>
+</html>
